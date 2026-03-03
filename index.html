@@ -1,0 +1,1011 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoinQuest - Gamified Budget Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Phone frame */
+        .phone-frame {
+            width: 375px;
+            height: 750px;
+            background: #f5f7fa;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            border: 8px solid #2d3748;
+        }
+
+        /* Status bar */
+        .status-bar {
+            background: #2d3748;
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* App header */
+        .app-header {
+            background: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .app-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        .app-title span {
+            color: #667eea;
+        }
+
+        .notification-badge {
+            background: #feb2b2;
+            width: 24px;
+            height: 24px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Scrollable content */
+        .content {
+            height: calc(750px - 140px);
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        /* Welcome section */
+        .welcome-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .welcome-text h2 {
+            font-size: 18px;
+            color: #4a5568;
+        }
+
+        .welcome-text h1 {
+            font-size: 24px;
+            color: #2d3748;
+            margin-top: 4px;
+        }
+
+        .level-badge {
+            background: #667eea;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Budget health card */
+        .budget-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .budget-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .budget-title {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .saver-sprite {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .progress-container {
+            margin: 15px 0;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 65%;
+            background: white;
+            border-radius: 5px;
+        }
+
+        .budget-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Today's activity */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .section-title h3 {
+            font-size: 18px;
+            color: #2d3748;
+        }
+
+        .add-button {
+            background: #667eea;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .add-button:hover {
+            transform: scale(1.1);
+        }
+
+        /* Expense list */
+        .expense-list {
+            margin-bottom: 20px;
+        }
+
+        .expense-item {
+            background: white;
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .expense-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .expense-icon {
+            width: 40px;
+            height: 40px;
+            background: #f7fafc;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .expense-details h4 {
+            font-size: 16px;
+            color: #2d3748;
+            margin-bottom: 4px;
+        }
+
+        .expense-details p {
+            font-size: 12px;
+            color: #a0aec0;
+        }
+
+        .expense-amount {
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .receipt-indicator {
+            color: #667eea;
+            margin-left: 8px;
+        }
+
+        /* Category status */
+        .category-grid {
+            margin-bottom: 20px;
+        }
+
+        .category-item {
+            margin-bottom: 12px;
+        }
+
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        .category-name {
+            color: #4a5568;
+        }
+
+        .category-percent {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .category-progress {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .category-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+        }
+
+        /* Active quest */
+        .quest-card {
+            background: white;
+            padding: 16px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .quest-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .quest-icon {
+            font-size: 24px;
+        }
+
+        .quest-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .quest-progress {
+            margin: 12px 0;
+        }
+
+        .quest-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #718096;
+        }
+
+        /* Navigation */
+        .bottom-nav {
+            background: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #e2e8f0;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #a0aec0;
+            font-size: 12px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .nav-item.active {
+            color: #667eea;
+        }
+
+        .nav-item span:first-child {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 340px;
+            border-radius: 24px;
+            padding: 24px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            font-size: 20px;
+            color: #2d3748;
+        }
+
+        .close-button {
+            font-size: 24px;
+            cursor: pointer;
+            color: #a0aec0;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: #4a5568;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .form-group textarea {
+            height: 80px;
+            resize: none;
+        }
+
+        .photo-options {
+            display: flex;
+            gap: 12px;
+        }
+
+        .photo-button {
+            flex: 1;
+            padding: 12px;
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 16px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        /* Animation */
+        @keyframes slideIn {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .expense-item {
+            animation: slideIn 0.3s ease-out;
+        }
+
+        /* Analytics screen */
+        .analytics-screen, .quests-screen, .profile-screen {
+            display: none;
+        }
+
+        .analytics-screen.active,
+        .quests-screen.active,
+        .profile-screen.active {
+            display: block;
+        }
+
+        .home-screen {
+            display: block;
+        }
+
+        .home-screen.hidden {
+            display: none;
+        }
+
+        /* Chart placeholder */
+        .chart-placeholder {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 150px;
+            margin: 20px 0;
+        }
+
+        .bar {
+            width: 30px;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px 8px 0 0;
+        }
+
+        /* Achievement badges */
+        .badge-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .badge {
+            text-align: center;
+        }
+
+        .badge-icon {
+            width: 60px;
+            height: 60px;
+            background: #f7fafc;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 8px;
+        }
+
+        .badge.locked .badge-icon {
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <span>9:41</span>
+            <span>📶 🔋 100%</span>
+        </div>
+
+        <!-- App Header -->
+        <div class="app-header">
+            <div class="app-title">Coin<span>Quest</span></div>
+            <div class="notification-badge">3</div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="content" id="mainContent">
+            <!-- HOME SCREEN -->
+            <div id="homeScreen" class="home-screen">
+                <!-- Welcome Section -->
+                <div class="welcome-section">
+                    <div class="welcome-text">
+                        <h2>Welcome back,</h2>
+                        <h1>Alex! 👋</h1>
+                    </div>
+                    <div class="level-badge">⭐ Level 8</div>
+                </div>
+
+                <!-- Budget Health Card -->
+                <div class="budget-card">
+                    <div class="budget-header">
+                        <span class="budget-title">BUDGET HEALTH</span>
+                        <span class="saver-sprite">😊 Happy Saver</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <div class="budget-stats">
+                            <span>Spent: R3,250</span>
+                            <span>R5,000 total</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today's Activity -->
+                <div class="section-title">
+                    <h3>Today's Activity</h3>
+                    <div class="add-button" onclick="showAddExpense()">+</div>
+                </div>
+
+                <div class="expense-list">
+                    <div class="expense-item">
+                        <div class="expense-left">
+                            <div class="expense-icon">🛒</div>
+                            <div class="expense-details">
+                                <h4>Groceries</h4>
+                                <p>Pick n Pay</p>
+                            </div>
+                        </div>
+                        <div class="expense-amount">
+                            R450.00
+                            <span class="receipt-indicator">📸</span>
+                        </div>
+                    </div>
+                    <div class="expense-item">
+                        <div class="expense-left">
+                            <div class="expense-icon">⛽</div>
+                            <div class="expense-details">
+                                <h4>Fuel</h4>
+                                <p>Engen Garage</p>
+                            </div>
+                        </div>
+                        <div class="expense-amount">R650.00</div>
+                    </div>
+                    <div class="expense-item">
+                        <div class="expense-left">
+                            <div class="expense-icon">☕</div>
+                            <div class="expense-details">
+                                <h4>Coffee</h4>
+                                <p>Vida e Caffè</p>
+                            </div>
+                        </div>
+                        <div class="expense-amount">R45.00</div>
+                    </div>
+                </div>
+
+                <!-- Category Status -->
+                <h3 style="margin-bottom: 15px;">Category Status</h3>
+                <div class="category-grid">
+                    <div class="category-item">
+                        <div class="category-header">
+                            <span class="category-name">Groceries</span>
+                            <span class="category-percent">71%</span>
+                        </div>
+                        <div class="category-progress">
+                            <div class="category-progress-fill" style="width: 71%"></div>
+                        </div>
+                        <div style="font-size: 12px; color: #718096; margin-top: 4px;">R850/R1200</div>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-header">
+                            <span class="category-name">Transport</span>
+                            <span class="category-percent">81%</span>
+                        </div>
+                        <div class="category-progress">
+                            <div class="category-progress-fill" style="width: 81%"></div>
+                        </div>
+                        <div style="font-size: 12px; color: #718096; margin-top: 4px;">R650/R800</div>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-header">
+                            <span class="category-name">Dining</span>
+                            <span class="category-percent">75%</span>
+                        </div>
+                        <div class="category-progress">
+                            <div class="category-progress-fill" style="width: 75%"></div>
+                        </div>
+                        <div style="font-size: 12px; color: #718096; margin-top: 4px;">R450/R600</div>
+                    </div>
+                </div>
+
+                <!-- Active Quest -->
+                <div class="quest-card">
+                    <div class="quest-header">
+                        <span class="quest-icon">🏆</span>
+                        <span class="quest-title">7-Day Streak</span>
+                    </div>
+                    <div class="quest-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 71%"></div>
+                        </div>
+                        <div class="quest-stats">
+                            <span>5/7 days</span>
+                            <span>Log today to continue!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ANALYTICS SCREEN (Hidden by default) -->
+            <div id="analyticsScreen" class="analytics-screen">
+                <h2 style="margin-bottom: 20px;">Analytics</h2>
+                
+                <div class="chart-placeholder">
+                    <h4 style="margin-bottom: 15px;">Daily Spending Trend</h4>
+                    <div class="chart-bars">
+                        <div class="bar" style="height: 60px"></div>
+                        <div class="bar" style="height: 90px"></div>
+                        <div class="bar" style="height: 45px"></div>
+                        <div class="bar" style="height: 120px"></div>
+                        <div class="bar" style="height: 75px"></div>
+                        <div class="bar" style="height: 50px"></div>
+                        <div class="bar" style="height: 80px"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-around; margin-top: 10px; color: #718096;">
+                        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: 15px;">Spending by Category</h3>
+                <div class="category-grid">
+                    <div class="category-item">
+                        <div class="category-header">
+                            <span>Groceries</span>
+                            <span>R1,250 (42%)</span>
+                        </div>
+                        <div class="category-progress">
+                            <div class="category-progress-fill" style="width: 42%"></div>
+                        </div>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-header">
+                            <span>Transport</span>
+                            <span>R850 (28%)</span>
+                        </div>
+                        <div class="category-progress">
+                            <div class="category-progress-fill" style="width: 28%"></div>
+                        </div>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-header">
+                            <span>Dining</span>
+                            <span>R450 (15%)</span>
+                        </div>
+                        <div class="category-progress">
+                            <div class="category-progress-fill" style="width: 15%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quest-card" style="background: #f7fafc;">
+                    <h4 style="margin-bottom: 10px;">📊 Insights</h4>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 8px;">• You spent 15% more on dining this month</li>
+                        <li style="margin-bottom: 8px;">• Groceries are within budget 👍</li>
+                        <li>• Best day: Tuesday (lowest spending)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- QUESTS SCREEN (Hidden by default) -->
+            <div id="questsScreen" class="quests-screen">
+                <h2 style="margin-bottom: 20px;">Quests & Achievements</h2>
+                
+                <div class="budget-card" style="background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span>Level 8</span>
+                        <span>450/600 XP</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%"></div>
+                    </div>
+                </div>
+
+                <h3 style="margin: 20px 0 15px;">Active Quests</h3>
+                
+                <div class="quest-card">
+                    <div class="quest-header">
+                        <span class="quest-icon">🔥</span>
+                        <span class="quest-title">7-Day Streak</span>
+                    </div>
+                    <div class="quest-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 71%"></div>
+                        </div>
+                        <div class="quest-stats">
+                            <span>5/7 days</span>
+                            <span>Reward: 100 XP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quest-card">
+                    <div class="quest-header">
+                        <span class="quest-icon">💰</span>
+                        <span class="quest-title">Saver Champion</span>
+                    </div>
+                    <div class="quest-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 70%"></div>
+                        </div>
+                        <div class="quest-stats">
+                            <span>R350/R500</span>
+                            <span>Reward: 200 XP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin: 20px 0 15px;">Achievements</h3>
+                
+                <div class="badge-grid">
+                    <div class="badge">
+                        <div class="badge-icon">🏆</div>
+                        <div>First Entry</div>
+                    </div>
+                    <div class="badge">
+                        <div class="badge-icon">🔒</div>
+                        <div>Budget Master</div>
+                    </div>
+                    <div class="badge">
+                        <div class="badge-icon">🔒</div>
+                        <div>Saver Pro</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROFILE SCREEN (Hidden by default) -->
+            <div id="profileScreen" class="profile-screen">
+                <h2 style="margin-bottom: 20px;">Profile</h2>
+                
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <div style="width: 80px; height: 80px; background: #667eea; border-radius: 40px; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; color: white; font-size: 40px;">
+                        👤
+                    </div>
+                    <h3>Alex Johnson</h3>
+                    <p style="color: #718096;">@alex_quest</p>
+                </div>
+
+                <div class="quest-card">
+                    <h4 style="margin-bottom: 15px;">Statistics</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <div style="font-size: 12px; color: #718096;">Member since</div>
+                            <div style="font-weight: 600;">Jan 2025</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 12px; color: #718096;">Expenses logged</div>
+                            <div style="font-weight: 600;">127</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 12px; color: #718096;">Current streak</div>
+                            <div style="font-weight: 600;">5 days</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 12px; color: #718096;">Badges earned</div>
+                            <div style="font-weight: 600;">8</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin: 20px 0 15px;">Settings</h3>
+                
+                <div class="quest-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #e2e8f0;">
+                        <span>Currency</span>
+                        <span style="color: #667eea;">ZAR ▼</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #e2e8f0;">
+                        <span>Theme</span>
+                        <span style="color: #667eea;">System ▼</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
+                        <span>Notifications</span>
+                        <span style="color: #667eea;">On ▼</span>
+                    </div>
+                </div>
+
+                <button style="width: 100%; padding: 16px; background: #fc8181; color: white; border: none; border-radius: 12px; font-size: 16px; margin-top: 20px; cursor: pointer;">
+                    SIGN OUT
+                </button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <div class="nav-item active" onclick="switchScreen('home')">
+                <span>🏠</span>
+                <span>Home</span>
+            </div>
+            <div class="nav-item" onclick="switchScreen('expenses')">
+                <span>💰</span>
+                <span>Expenses</span>
+            </div>
+            <div class="nav-item" onclick="switchScreen('analytics')">
+                <span>📊</span>
+                <span>Analytics</span>
+            </div>
+            <div class="nav-item" onclick="switchScreen('quests')">
+                <span>🏆</span>
+                <span>Quests</span>
+            </div>
+            <div class="nav-item" onclick="switchScreen('profile')">
+                <span>👤</span>
+                <span>Profile</span>
+            </div>
+        </div>
+
+        <!-- Add Expense Modal -->
+        <div class="modal" id="addExpenseModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add Expense</h3>
+                    <span class="close-button" onclick="hideAddExpense()">&times;</span>
+                </div>
+                
+                <div class="form-group">
+                    <label>Amount (R)</label>
+                    <input type="number" placeholder="0.00" step="0.01">
+                </div>
+                
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" value="2025-05-15">
+                </div>
+                
+                <div class="form-group">
+                    <label>Category</label>
+                    <select>
+                        <option>Groceries</option>
+                        <option>Transport</option>
+                        <option>Dining</option>
+                        <option>Entertainment</option>
+                        <option>Utilities</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" placeholder="What did you spend on?">
+                </div>
+                
+                <div class="form-group">
+                    <label>Notes (Optional)</label>
+                    <textarea placeholder="Add additional details..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Receipt Photo</label>
+                    <div class="photo-options">
+                        <div class="photo-button">
+                            <span>📷</span> Take Photo
+                        </div>
+                        <div class="photo-button">
+                            <span>📁</span> Gallery
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="submit-button" onclick="hideAddExpense()">SAVE EXPENSE</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Screen switching function
+        function switchScreen(screen) {
+            // Hide all screens
+            document.getElementById('homeScreen').style.display = 'none';
+            document.getElementById('analyticsScreen').style.display = 'none';
+            document.getElementById('questsScreen').style.display = 'none';
+            document.getElementById('profileScreen').style.display = 'none';
+            
+            // Show selected screen
+            if (screen === 'home') {
+                document.getElementById('homeScreen').style.display = 'block';
+            } else if (screen === 'analytics') {
+                document.getElementById('analyticsScreen').style.display = 'block';
+            } else if (screen === 'quests') {
+                document.getElementById('questsScreen').style.display = 'block';
+            } else if (screen === 'profile') {
+                document.getElementById('profileScreen').style.display = 'block';
+            } else if (screen === 'expenses') {
+                // For expenses, show home screen with expense list highlighted
+                document.getElementById('homeScreen').style.display = 'block';
+                // Scroll to expense list
+                document.querySelector('.expense-list').scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            // Update active nav item
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+        }
+
+        // Modal functions
+        function showAddExpense() {
+            document.getElementById('addExpenseModal').classList.add('active');
+        }
+        
+        function hideAddExpense() {
+            document.getElementById('addExpenseModal').classList.remove('active');
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('addExpenseModal');
+            if (event.target === modal) {
+                modal.classList.remove('active');
+            }
+        }
+
+        // Initialize home screen
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('homeScreen').style.display = 'block';
+            document.getElementById('analyticsScreen').style.display = 'none';
+            document.getElementById('questsScreen').style.display = 'none';
+            document.getElementById('profileScreen').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
