@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Budget Tracker App - Normalised Database Design</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background-color:#f4f6f9;
+    margin:40px;
+}
+
+h1{
+    text-align:center;
+    color:#2c3e50;
+}
+
+h2{
+    color:#34495e;
+}
+
+.container{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:20px;
+    margin-top:30px;
+}
+
+.table-box{
+    background:white;
+    border-radius:10px;
+    padding:15px;
+    box-shadow:0 3px 8px rgba(0,0,0,0.1);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#2c3e50;
+    color:white;
+    padding:8px;
+}
+
+td{
+    padding:6px;
+    border-bottom:1px solid #ddd;
+}
+
+.primary{
+    color:green;
+    font-weight:bold;
+}
+
+.foreign{
+    color:#e67e22;
+}
+
+.relationship{
+    margin-top:40px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 3px 8px rgba(0,0,0,0.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Personal Budget Tracker App</h1>
+<h2>Normalised Database Structure (3NF)</h2>
+
+<div class="container">
+
+<!-- USERS TABLE -->
+<div class="table-box">
+<h3>Users</h3>
+<table>
+<tr><th>Field</th></tr>
+<tr><td class="primary">UserID (PK)</td></tr>
+<tr><td>Username</td></tr>
+<tr><td>Password</td></tr>
+<tr><td>Email</td></tr>
+<tr><td>DateCreated</td></tr>
+</table>
+</div>
+
+<!-- CATEGORIES TABLE -->
+<div class="table-box">
+<h3>Categories</h3>
+<table>
+<tr><th>Field</th></tr>
+<tr><td class="primary">CategoryID (PK)</td></tr>
+<tr><td class="foreign">UserID (FK)</td></tr>
+<tr><td>CategoryName</td></tr>
+<tr><td>MonthlyLimit</td></tr>
+</table>
+</div>
+
+<!-- EXPENSES TABLE -->
+<div class="table-box">
+<h3>Expenses</h3>
+<table>
+<tr><th>Field</th></tr>
+<tr><td class="primary">ExpenseID (PK)</td></tr>
+<tr><td class="foreign">UserID (FK)</td></tr>
+<tr><td class="foreign">CategoryID (FK)</td></tr>
+<tr><td>Amount</td></tr>
+<tr><td>Date</td></tr>
+<tr><td>Description</td></tr>
+</table>
+</div>
+
+<!-- RECEIPTS TABLE -->
+<div class="table-box">
+<h3>Receipts</h3>
+<table>
+<tr><th>Field</th></tr>
+<tr><td class="primary">ReceiptID (PK)</td></tr>
+<tr><td class="foreign">ExpenseID (FK)</td></tr>
+<tr><td>ImagePath</td></tr>
+<tr><td>UploadDate</td></tr>
+</table>
+</div>
+
+<!-- BUDGET TABLE -->
+<div class="table-box">
+<h3>Budgets</h3>
+<table>
+<tr><th>Field</th></tr>
+<tr><td class="primary">BudgetID (PK)</td></tr>
+<tr><td class="foreign">UserID (FK)</td></tr>
+<tr><td>Month</td></tr>
+<tr><td>TotalBudget</td></tr>
+</table>
+</div>
+
+<!-- BADGES TABLE -->
+<div class="table-box">
+<h3>Badges (Gamification)</h3>
+<table>
+<tr><th>Field</th></tr>
+<tr><td class="primary">BadgeID (PK)</td></tr>
+<tr><td class="foreign">UserID (FK)</td></tr>
+<tr><td>BadgeName</td></tr>
+<tr><td>DateEarned</td></tr>
+</table>
+</div>
+
+</div>
+
+<div class="relationship">
+
+<h2>Database Relationships</h2>
+
+<ul>
+<li>One <b>User</b> can create many <b>Categories</b>.</li>
+<li>One <b>User</b> can add many <b>Expenses</b>.</li>
+<li>Each <b>Expense</b> belongs to one <b>Category</b>.</li>
+<li>An <b>Expense</b> can have one <b>Receipt</b> image.</li>
+<li>A <b>User</b> can set monthly <b>Budgets</b>.</li>
+<li>A <b>User</b> can earn multiple <b>Badges</b> for achievements.</li>
+</ul>
+
+<p>This database design follows the principles of <b>Third Normal Form (3NF)</b> to eliminate redundancy and ensure efficient data management.</p>
+
+</div>
+
+</body>
+</html>
